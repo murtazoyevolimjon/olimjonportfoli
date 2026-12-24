@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/Card";
 const skillCategories = [
   {
     title: "Backend",
-    skills: ["Node.js", "Express", "REST", "GraphQL", "Socket.io", "JWT / Passport", "RabbitMQ"],
+    skills: ["Node.js", "NestJS", "Express", "REST", "GraphQL", "Socket.io", "JWT / Passport", "RabbitMQ"],
   },
   {
     title: "Frontend",
@@ -25,7 +25,7 @@ const skillCategories = [
 
 export const Skills = () => {
   return (
-    <section id="skills" className="bg-accent/5 py-24">
+    <section id="skills" className="bg-muted/40 py-24">
       <div className="container mx-auto px-6 md:px-12">
         <SectionHeading
           title="Skills & Technologies"
@@ -48,7 +48,7 @@ export const Skills = () => {
                     {category.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-md bg-accent/50 px-3 py-1 text-sm font-medium transition-colors hover:bg-primary hover:text-primary-foreground"
+                        className="rounded-md bg-accent px-3 py-1 text-sm font-medium transition-colors hover:bg-primary hover:text-primary-foreground"
                       >
                         {skill}
                       </span>

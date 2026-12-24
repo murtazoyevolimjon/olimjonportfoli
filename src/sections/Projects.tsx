@@ -3,9 +3,11 @@
 import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/Card";
-import { ExternalLink, Cpu } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import { GitHubIcon } from "@/components/BrandIcons";
 import Image from "next/image";
 import Link from "next/link";
+
 const projects = [
   {
     title: "EduCRM",
@@ -33,9 +35,9 @@ const projects = [
     description:
       "Backend of a modular CRM for an education center: Students, Courses, Payments and Lessons / Attendance modules that work independently and link where needed.",
     image: "/projects/crm.jpg",
-    tech: ["Node.js", "Express.js", "PostgreSQL", "Knex.js", "JWT"],
+    tech: ["Node.js", "NestJS", "PostgreSQL", "Prisma", "JWT"],
     demo: "https://crm-frontend-beta-inky.vercel.app/login",
-    github: "https://github.com/murtazoyevolimjon/crm-frontend.git",
+    github: "https://github.com/murtazoyevolimjon/crm-backend",
   },
 ];
 
@@ -103,7 +105,7 @@ export const Projects = () => {
                       rel="noopener noreferrer"
                       className="inline-flex h-9 w-full items-center justify-center rounded-md border border-input bg-background px-3 text-xs font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
                     >
-                      <Cpu size={16} className="mr-2" />
+                      <GitHubIcon size={16} className="mr-2" />
                       Code
                     </Link>
                   )}

@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useRef, useMemo, useState, useEffect, Component, type ReactNode } from "react";
+import React, { useRef, useMemo, useState, Component, type ReactNode } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Points, PointMaterial } from "@react-three/drei";
+import { useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 
 class SceneErrorBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { hasError: boolean }> {
@@ -27,7 +28,16 @@ class SceneErrorBoundary extends Component<{ children: ReactNode; fallback: Reac
   }
 }
 
-function Stars() {
+function supportsWebGL() {
+  try {
+    const canvas = document.createElement("canvas");
+    return Boolean(canvas.getContext("webgl") || canvas.getContext("experimental-webgl"));
+  } catch {
+    return false;
+  }
+}
+
+function Stars({ animate }: { animate: boolean }) {
   const ref = useRef<THREE.Points>(null!);
 
   const sphere = useMemo(() => {
@@ -46,7 +56,7 @@ function Stars() {
   }, []);
 
   useFrame((state, delta) => {
-    if (ref.current) {
+    if (animate && ref.current) {
       ref.current.rotation.x -= delta / 10;
       ref.current.rotation.y -= delta / 15;
     }
@@ -68,17 +78,9 @@ function Stars() {
 }
 
 export const HeroScene = () => {
-  const [hasWebGL, setHasWebGL] = useState(false);
-
-  useEffect(() => {
-    try {
-      const canvas = document.createElement("canvas");
-      const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
-      setHasWebGL(Boolean(gl));
-    } catch {
-      setHasWebGL(false);
-    }
-  }, []);
+  // Rendered client-side only (dynamic import with ssr: false), so document is available
+  const [hasWebGL] = useState(supportsWebGL);
+  const reducedMotion = useReducedMotion();
 
   const fallback = (
     <div className="absolute inset-0 -z-10 h-full w-full overflow-hidden">
@@ -88,11 +90,11 @@ export const HeroScene = () => {
   );
 
   return (
-    <div className="absolute inset-0 -z-10 h-full w-full">
+    <div className="absolute inset-0 z-0 h-full w-full">
       {hasWebGL ? (
         <SceneErrorBoundary fallback={fallback}>
-          <Canvas camera={{ position: [0, 0, 1] }} gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}>
-            <Stars />
+          <Canvas frameloop={reducedMotion ? "demand" : "always"} camera={{ position: [0, 0, 1] }} gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}>
+            <Stars animate={!reducedMotion} />
           </Canvas>
         </SceneErrorBoundary>
       ) : (

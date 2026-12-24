@@ -11,7 +11,7 @@ export const Card = ({
     <div
       className={cn(
         "rounded-xl border bg-card text-card-foreground shadow-sm",
-        glass && "glass-dark",
+        glass && "glass-panel",
         className
       )}
       {...props}

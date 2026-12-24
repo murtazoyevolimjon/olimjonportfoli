@@ -22,7 +22,7 @@ const experiences = [
 
 export const Experience = () => {
   return (
-    <section id="experience" className="bg-accent/5 py-24">
+    <section id="experience" className="bg-muted/40 py-24">
       <div className="container mx-auto px-6 md:px-12">
         <SectionHeading
           title="Work Experience"

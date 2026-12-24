@@ -17,7 +17,7 @@ export const Hero = () => {
   const closeCv = useCallback(() => setCvOpen(false), []);
 
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden pt-20">
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden pt-20 pb-12 sm:pb-24">
       <HeroScene />
 
       <div className="container relative z-10 mx-auto px-6 text-center md:px-12">
@@ -46,11 +46,11 @@ export const Hero = () => {
           </p>
 
           <div className="flex flex-wrap justify-center gap-4 pt-8">
-            <Button size="lg" className="group" onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}>
+            <Button size="lg" className="group" onClick={() => document.getElementById('projects')?.scrollIntoView()}>
                 View Projects
                 <ArrowRight size={18} className="ml-2 transition-transform group-hover:translate-x-1" />
             </Button>
-            <Button variant="outline" size="lg" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>
+            <Button variant="outline" size="lg" onClick={() => document.getElementById('contact')?.scrollIntoView()}>
                 Contact Me
             </Button>
             <Button variant="ghost" size="lg" onClick={() => setCvOpen(true)}>
@@ -69,15 +69,17 @@ export const Hero = () => {
         </motion.div>
       </div>
 
-      <motion.div
+      <motion.button
+        type="button"
+        aria-label="Scroll to About section"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 cursor-pointer"
-        onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+        className="absolute bottom-10 left-1/2 z-10 hidden -translate-x-1/2 cursor-pointer sm:block"
+        onClick={() => document.getElementById('about')?.scrollIntoView()}
       >
-        <ChevronDown size={32} className="animate-bounce text-muted-foreground" />
-      </motion.div>
+        <ChevronDown size={32} className="animate-bounce text-muted-foreground motion-reduce:animate-none" />
+      </motion.button>
 
       <CvModal open={cvOpen} onClose={closeCv} />
     </section>

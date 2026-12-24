@@ -17,7 +17,7 @@ const navLinks = [
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -35,7 +35,7 @@ export const Navbar = () => {
     <nav
       className={cn(
         "fixed top-0 z-50 w-full transition-all duration-300",
-        scrolled ? "glass-dark py-2 shadow-lg" : "bg-transparent py-4"
+        scrolled ? "glass-panel border-b py-2 shadow-lg" : "bg-transparent py-4"
       )}
     >
       <div className="container mx-auto px-6 md:px-12">
@@ -57,11 +57,11 @@ export const Navbar = () => {
             ))}
             {mounted ? (
               <button
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
                 className="rounded-full p-2 transition-colors hover:bg-accent"
                 aria-label="Toggle theme"
               >
-                {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+                {resolvedTheme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
               </button>
             ) : (
               <div className="h-9 w-9" />
@@ -72,11 +72,11 @@ export const Navbar = () => {
           <div className="flex items-center space-x-4 md:hidden">
             {mounted ? (
               <button
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
                 className="rounded-full p-2 transition-colors hover:bg-accent"
                 aria-label="Toggle theme"
               >
-                {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+                {resolvedTheme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
               </button>
             ) : (
               <div className="h-9 w-9" />
@@ -85,6 +85,7 @@ export const Navbar = () => {
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 transition-colors hover:bg-accent"
               aria-label="Toggle menu"
+              aria-expanded={isOpen}
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -93,7 +94,7 @@ export const Navbar = () => {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="mt-4 flex flex-col space-y-4 rounded-xl glass-dark p-6 md:hidden">
+          <div className="mt-4 flex flex-col space-y-4 rounded-xl border bg-popover p-6 shadow-xl md:hidden">
             {navLinks.map((link) => (
               <Link
                 key={link.name}

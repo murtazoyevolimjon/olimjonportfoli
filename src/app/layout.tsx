@@ -2,14 +2,28 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { Toaster } from "sonner";
+import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const title = "Olimjon Murtazoyev | Full-Stack Developer";
+const description =
+  "Portfolio of Olimjon Murtazoyev, a Full-Stack Developer (Node.js, React / Next.js, PostgreSQL) building education-sector products: EduCRM and StudyNext.";
+
 export const metadata: Metadata = {
-  title: "Olimjon Murtazoyev | Full-Stack Developer",
-  description: "Portfolio of Olimjon Murtazoyev, a Full-Stack Developer (Node.js, React / Next.js, PostgreSQL) building education-sector products: EduCRM and StudyNext.",
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
   keywords: ["Olimjon Murtazoyev", "Full-Stack Developer", "Node.js", "React", "Next.js", "PostgreSQL", "EduCRM", "StudyNext", "Portfolio"],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Olimjon Murtazoyev",
+    title,
+    description,
+  },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({
@@ -18,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className={inter.className}>
         <ThemeProvider
           attribute="class"
@@ -27,7 +41,6 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
-          <Toaster position="bottom-right" richColors />
         </ThemeProvider>
       </body>
     </html>

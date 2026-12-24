@@ -1,5 +1,16 @@
-import { Mail, Phone, Cpu, Globe } from "lucide-react";
+import { Mail, Phone, Send } from "lucide-react";
 import Link from "next/link";
+import { GitHubIcon, InstagramIcon, LinkedInIcon } from "@/components/BrandIcons";
+import { contactUrls } from "@/lib/site";
+
+const socials = [
+  { label: "Telegram", href: contactUrls.telegram, icon: Send, external: true },
+  { label: "Instagram", href: contactUrls.instagram, icon: InstagramIcon, external: true },
+  { label: "LinkedIn", href: contactUrls.linkedin, icon: LinkedInIcon, external: true },
+  { label: "GitHub", href: contactUrls.github, icon: GitHubIcon, external: true },
+  { label: "Email", href: contactUrls.email, icon: Mail, external: false },
+  { label: "Phone", href: contactUrls.phone, icon: Phone, external: false },
+];
 
 export const Footer = () => {
   return (
@@ -16,7 +27,7 @@ export const Footer = () => {
           </div>
           <div className="space-y-4">
             <h4 className="font-semibold">Quick Links</h4>
-            <nav className="flex flex-col space-y-2 text-sm text-muted-foreground">
+            <nav aria-label="Footer" className="flex flex-col space-y-2 text-sm text-muted-foreground">
               <Link href="#about" className="hover:text-primary">About</Link>
               <Link href="#experience" className="hover:text-primary">Experience</Link>
               <Link href="#projects" className="hover:text-primary">Projects</Link>
@@ -25,19 +36,19 @@ export const Footer = () => {
           </div>
           <div className="space-y-4">
             <h4 className="font-semibold">Connect</h4>
-            <div className="flex space-x-4">
-              <a href="https://github.com/murtazoyevolimjon" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <Cpu size={20} className="hover:text-primary transition-colors" />
-              </a>
-              <a href="https://linkedin.com/in/olimjon-murtazoyev-384840385" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <Globe size={20} className="hover:text-primary transition-colors" />
-              </a>
-              <a href="mailto:murtazoyevolimjon03@gmail.com" aria-label="Email">
-                <Mail size={20} className="hover:text-primary transition-colors" />
-              </a>
-              <a href="tel:+998885790309" aria-label="Phone">
-                <Phone size={20} className="hover:text-primary transition-colors" />
-              </a>
+            <div className="-ml-2 flex flex-wrap">
+              {socials.map(({ label, href, icon: Icon, external }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  title={label}
+                  className="p-2 transition-colors hover:text-primary"
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  <Icon size={20} />
+                </a>
+              ))}
             </div>
           </div>
         </div>

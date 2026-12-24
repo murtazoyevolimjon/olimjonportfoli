@@ -1,19 +1,13 @@
 @import "tailwindcss";
 
-@theme {
-  --color-primary: #3b82f6;
-  --color-secondary: #8b5cf6;
-  --color-accent: #06b6d4;
-
-  --color-background-light: #ffffff;
-  --color-background-dark: #030712;
-
-  --color-foreground-light: #1f2937;
-  --color-foreground-dark: #f3f4f6;
-
-  --background-image-gradient-blue: linear-gradient(to right, #3b82f6, #2563eb);
-  --background-image-gradient-purple: linear-gradient(to right, #8b5cf6, #7c3aed);
-
+/* Every color points at a variable below, so utilities follow the active theme */
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -25,8 +19,6 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
 }
 
 @layer base {
@@ -42,15 +34,13 @@
     --secondary: #f1f5f9;
     --secondary-foreground: #0f172a;
     --muted: #f1f5f9;
-    --muted-foreground: #64748b;
-    --accent: #f1f5f9;
+    --muted-foreground: #536277;
+    --accent: #e8eef6;
     --accent-foreground: #0f172a;
-    --destructive: #ef4444;
-    --destructive-foreground: #ffffff;
     --border: #e2e8f0;
-    --input: #e2e8f0;
+    --input: #cbd5e1;
     --ring: #2563eb;
-    --radius: 0.5rem;
+    --panel: rgba(255, 255, 255, 0.85);
   }
 
   .dark {
@@ -60,19 +50,18 @@
     --card-foreground: #f9fafb;
     --popover: #090d16;
     --popover-foreground: #f9fafb;
-    --primary: #3b82f6;
-    --primary-foreground: #ffffff;
+    --primary: #60a5fa;
+    --primary-foreground: #030712;
     --secondary: #111827;
     --secondary-foreground: #f9fafb;
     --muted: #111827;
     --muted-foreground: #9ca3af;
-    --accent: #111827;
+    --accent: #1a2333;
     --accent-foreground: #f9fafb;
-    --destructive: #ef4444;
-    --destructive-foreground: #ffffff;
     --border: #1f2937;
     --input: #1f2937;
-    --ring: #3b82f6;
+    --ring: #60a5fa;
+    --panel: rgba(3, 7, 18, 0.75);
   }
 }
 
@@ -94,20 +83,20 @@
     min-height: 100vh;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 }
 
-@utility glass {
-  background: rgba(255, 255, 255, 0.05);
+@utility glass-panel {
+  background: var(--panel);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-@utility glass-dark {
-  background: rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 @utility text-gradient {
