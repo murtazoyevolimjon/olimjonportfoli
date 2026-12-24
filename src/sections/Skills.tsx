@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/Card";
 const skillCategories = [
   {
     title: "Backend",
-    skills: ["Node.js", "NestJS", "Express", "REST", "GraphQL", "Socket.io", "JWT / Passport", "RabbitMQ"],
+    skills: ["Node.js", "NestJS", "Express", "REST", "Socket.io", "JWT / Passport"],
   },
   {
     title: "Frontend",
@@ -15,11 +15,16 @@ const skillCategories = [
   },
   {
     title: "Databases & ORMs",
-    skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "SQL", "Prisma", "Knex.js", "Sequelize", "Mongoose"],
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "SQL", "Prisma", "Knex.js", "Sequelize", "Mongoose"],
   },
   {
     title: "Tools",
-    skills: ["Git / GitHub", "Docker", "CI/CD", "AWS", "Jest"],
+    skills: ["Git / GitHub", "Docker", "CI/CD", "Jest"],
+  },
+  {
+    title: "Familiar with",
+    skills: ["GraphQL", "Redis", "OAuth", "RabbitMQ", "AWS"],
+    wide: true,
   },
 ];
 
@@ -36,6 +41,7 @@ export const Skills = () => {
           {skillCategories.map((category, catIndex) => (
             <motion.div
               key={category.title}
+              className={category.wide ? "md:col-span-full" : undefined}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: catIndex * 0.1 }}

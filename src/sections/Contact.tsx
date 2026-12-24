@@ -105,7 +105,7 @@ export const Contact = () => {
             viewport={{ once: true }}
             className="text-center text-muted-foreground"
           >
-            I&apos;m currently looking for new opportunities and my inbox is always open.
+            I&apos;m based in Tashkent, Uzbekistan, currently looking for new opportunities, and my inbox is always open.
             Whether you have a question or just want to say hi, I&apos;ll get back to you as soon as I can.
           </motion.p>
 
