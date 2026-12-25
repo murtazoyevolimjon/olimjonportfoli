@@ -7,9 +7,8 @@ import { Menu, X, Sun, Moon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { name: "About", href: "#about" },
-  { name: "Experience", href: "#experience" },
   { name: "Projects", href: "#projects" },
+  { name: "Experience", href: "#experience" },
   { name: "Skills", href: "#skills" },
   { name: "Contact", href: "#contact" },
 ];
@@ -27,6 +26,7 @@ export const Navbar = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -35,13 +35,13 @@ export const Navbar = () => {
     <nav
       className={cn(
         "fixed top-0 z-50 w-full transition-all duration-300",
-        scrolled ? "glass-panel border-b py-2 shadow-lg" : "bg-transparent py-4"
+        scrolled ? "glass-panel border-b py-2 text-foreground" : "bg-transparent py-4 text-white"
       )}
     >
-      <div className="container mx-auto px-6 md:px-12">
+      <div className="mx-auto max-w-6xl px-6">
         <div className="flex items-center justify-between">
-          <Link href="/" className="text-base font-bold tracking-tighter">
-            <span className="text-gradient">OLIMJON MURTAZOYEV</span>
+          <Link href="/" translate="no" className="font-display text-lg font-semibold">
+            Olimjon Murtazoyev
           </Link>
 
           {/* Desktop Nav */}
@@ -50,7 +50,7 @@ export const Navbar = () => {
               <Link
                 key={link.name}
                 href={link.href}
-                className="text-sm font-medium transition-colors hover:text-primary"
+                className="text-sm font-medium underline-offset-8 hover:underline"
               >
                 {link.name}
               </Link>
@@ -58,7 +58,7 @@ export const Navbar = () => {
             {mounted ? (
               <button
                 onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-                className="rounded-full p-2 transition-colors hover:bg-accent"
+                className="rounded-full p-2.5 transition-colors hover:bg-current/10"
                 aria-label="Toggle theme"
               >
                 {resolvedTheme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
@@ -73,7 +73,7 @@ export const Navbar = () => {
             {mounted ? (
               <button
                 onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-                className="rounded-full p-2 transition-colors hover:bg-accent"
+                className="rounded-full p-2.5 transition-colors hover:bg-current/10"
                 aria-label="Toggle theme"
               >
                 {resolvedTheme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
@@ -83,7 +83,7 @@ export const Navbar = () => {
             )}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 transition-colors hover:bg-accent"
+              className="rounded-full p-2 transition-colors hover:bg-current/10"
               aria-label="Toggle menu"
               aria-expanded={isOpen}
             >
@@ -94,7 +94,7 @@ export const Navbar = () => {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="mt-4 flex flex-col space-y-4 rounded-xl border bg-popover p-6 shadow-xl md:hidden">
+          <div className="mt-4 flex flex-col space-y-4 rounded-xl border bg-popover p-6 text-popover-foreground shadow-xl md:hidden">
             {navLinks.map((link) => (
               <Link
                 key={link.name}

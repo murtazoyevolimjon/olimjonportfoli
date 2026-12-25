@@ -6,7 +6,7 @@ Personal portfolio of Olimjon Murtazoyev, Full-Stack Developer.
 
 ## Stack
 
-Next.js (App Router), React, TypeScript, Tailwind CSS, Framer Motion, React Three Fiber.
+Next.js (App Router), React, TypeScript, Tailwind CSS, Framer Motion.
 
 ## Run locally
 

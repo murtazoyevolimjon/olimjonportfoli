@@ -16,14 +16,13 @@ export default function OpenGraphImage() {
           justifyContent: "center",
           padding: 80,
           color: "#f9fafb",
-          backgroundColor: "#030712",
-          backgroundImage: "linear-gradient(135deg, #030712 50%, #1e1b4b 100%)",
+          backgroundColor: "#1d4ed8",
         }}
       >
-        <div style={{ width: 96, height: 8, borderRadius: 4, backgroundColor: "#3b82f6" }} />
+        <div style={{ width: 96, height: 8, borderRadius: 4, backgroundColor: "#ffffff" }} />
         <div style={{ marginTop: 40, fontSize: 88 }}>Olimjon Murtazoyev</div>
-        <div style={{ marginTop: 12, fontSize: 48, color: "#60a5fa" }}>Full-Stack Developer</div>
-        <div style={{ marginTop: 40, fontSize: 32, color: "#9ca3af" }}>
+        <div style={{ marginTop: 12, fontSize: 48, color: "#dbeafe" }}>Full-Stack Developer</div>
+        <div style={{ marginTop: 40, fontSize: 32, color: "#dbeafe" }}>
           Node.js · React / Next.js · PostgreSQL
         </div>
       </div>

@@ -2,6 +2,9 @@
 
 /* Every color points at a variable below, so utilities follow the active theme */
 @theme inline {
+  --color-brand: #1d4ed8;
+  --color-brand-deep: #1a3fae;
+  --font-display: var(--font-outfit), sans-serif;
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -40,11 +43,11 @@
     --border: #e2e8f0;
     --input: #cbd5e1;
     --ring: #2563eb;
-    --panel: rgba(255, 255, 255, 0.85);
+    --panel: rgba(255, 255, 255, 0.92);
   }
 
   .dark {
-    --background: #030712;
+    --background: #0a0f1c;
     --foreground: #f9fafb;
     --card: #090d16;
     --card-foreground: #f9fafb;
@@ -54,14 +57,14 @@
     --primary-foreground: #030712;
     --secondary: #111827;
     --secondary-foreground: #f9fafb;
-    --muted: #111827;
+    --muted: #111a2e;
     --muted-foreground: #9ca3af;
     --accent: #1a2333;
     --accent-foreground: #f9fafb;
-    --border: #1f2937;
+    --border: #26324a;
     --input: #1f2937;
     --ring: #60a5fa;
-    --panel: rgba(3, 7, 18, 0.75);
+    --panel: rgba(10, 15, 28, 0.9);
   }
 }
 
@@ -70,8 +73,9 @@
     @apply border-border;
   }
   html {
+    scroll-padding-top: 56px;
     color-scheme: dark;
-    background-color: #030712;
+    background-color: #0a0f1c;
   }
   html.light {
     color-scheme: light;
@@ -99,9 +103,18 @@
   -webkit-backdrop-filter: blur(10px);
 }
 
-@utility text-gradient {
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  background-image: linear-gradient(to right, #3b82f6, #8b5cf6);
+@media (prefers-reduced-motion: no-preference) {
+  .hero-shot {
+    animation: hero-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .hero-shot-late {
+    animation-delay: 0.15s;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
 }
